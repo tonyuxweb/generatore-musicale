@@ -1,21 +1,21 @@
 import { createId, createLine, createSection, createSong } from '../utils/song'
 
 const verses = [
-  'Sempre caro mi fu quest’ermo colle,',
-  'e questa siepe, che da tanta parte',
-  'dell’ultimo orizzonte il guardo esclude.',
-  'Ma sedendo e mirando, interminati',
-  'spazi di là da quella, e sovrumani',
-  'silenzi, e profondissima quiete',
-  'io nel pensier mi fingo; ove per poco',
-  'il cor non si spaura. E come il vento',
-  'odo stormir tra queste piante, io quello',
-  'infinito silenzio a questa voce',
-  'vo comparando: e mi sovvien l’eterno,',
-  'e le morte stagioni, e la presente',
-  'e viva, e il suon di lei. Così tra questa',
-  'immensità s’annega il pensier mio:',
-  'e il naufragar m’è dolce in questo mare.',
+  'Lorem ipsum dolor sit amet,',
+  'consectetur adipiscing elit.',
+  'Sed do eiusmod tempor',
+  'incididunt ut labore.',
+  'Et dolore magna aliqua.',
+  'Ut enim ad minim veniam.',
+  'Quis nostrud exercitation',
+  'ullamco laboris nisi.',
+  'Ut aliquip ex ea commodo.',
+  'Duis aute irure dolor',
+  'in reprehenderit in voluptate.',
+  'Velit esse cillum dolore.',
+  'Eu fugiat nulla pariatur.',
+  'Excepteur sint occaecat.',
+  'Cupidatat non proident.',
 ]
 
 export function createDemoSong() {
@@ -24,9 +24,9 @@ export function createDemoSong() {
   const secondSection = verses.slice(4)
   const source = [firstSection, secondSection].map((section) => section.join('\n')).join('\n\n')
   const song = createSong({
-    title: 'L’Infinito',
-    author: 'Giacomo Leopardi',
-    language: 'it',
+    title: 'Lorem Ipsum',
+    author: 'Lorem Ipsum',
+    language: 'la',
     key: 'Am',
     tempo: 76,
   }, { format: 'manual', text: source })

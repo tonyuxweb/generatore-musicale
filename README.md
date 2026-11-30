@@ -1,6 +1,6 @@
 # SONGBOOK AI STUDIO
 
-Editor in italiano per generare, modificare e stampare canzonieri per chitarra. Lo studio si apre nell'area di lavoro con un esempio de *L’Infinito*. Il progetto usa React, TypeScript, Vite, Tailwind CSS, Lucide, Zustand, jsPDF e IndexedDB.
+Editor in italiano per generare, modificare e stampare canzonieri per chitarra. Lo studio si apre nell'area di lavoro con un esempio in testo *Lorem Ipsum*. Il progetto usa React, TypeScript, Vite, Tailwind CSS, Lucide, Zustand, jsPDF e IndexedDB.
 
 ## Avvio
 
