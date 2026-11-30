@@ -1,0 +1,158 @@
+.text-generator-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.text-generator-fields {
+  display: grid;
+  gap: .9rem;
+  padding: .9rem;
+}
+
+.text-generator-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .68rem;
+}
+
+.text-generator-field {
+  display: grid;
+  min-width: 0;
+  gap: .3rem;
+}
+
+.text-generator-field > span,
+.text-generator-field > label,
+.text-generator-advanced > summary {
+  color: var(--text);
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+.text-generator-lyrics.input {
+  min-height: 13rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.text-generator-help {
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.45;
+}
+
+.text-generator-help code {
+  color: var(--accent);
+}
+
+.text-generator-advanced {
+  border-top: 1px solid var(--line);
+  padding-top: .75rem;
+}
+
+.text-generator-advanced > .text-generator-fields {
+  padding: .7rem 0 0;
+}
+
+.text-generator-error {
+  margin-top: 0;
+}
+
+.text-generator-results {
+  margin-top: 1rem;
+}
+
+.text-generator-results-header h2 {
+  scroll-margin-top: 5rem;
+}
+
+.text-generator-results-body {
+  display: grid;
+  gap: .75rem;
+  background: var(--inset);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.text-generator-alternatives {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+}
+
+.text-generator-option {
+  display: grid;
+  gap: .3rem;
+  min-width: 0;
+  align-content: start;
+  padding: .65rem .74rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.text-generator-option:hover,
+.text-generator-option[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.text-generator-option-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem .5rem;
+}
+
+.text-generator-option-title strong {
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.text-generator-option-title > span {
+  color: var(--muted);
+  font-size: .74rem;
+}
+
+.text-generator-progression {
+  font-weight: 650;
+  font-size: .84rem;
+}
+
+.text-generator-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.text-generator-summary div {
+  display: flex;
+  gap: .35rem;
+}
+
+.text-generator-summary dd {
+  color: var(--text);
+  font-weight: 650;
+}
+
+@media (max-width: 900px) {
+  .text-generator-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .text-generator-alternatives {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .text-generator-results-header {
+    flex-wrap: wrap;
+  }
+}

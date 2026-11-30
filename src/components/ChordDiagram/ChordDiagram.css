@@ -1,0 +1,89 @@
+.chord-diagram {
+  display: grid;
+  min-height: 11rem;
+  align-content: start;
+  justify-items: center;
+  padding: .6rem .35rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  text-align: center;
+}
+
+.chord-diagram-name {
+  color: var(--accent);
+  font-size: .92rem;
+}
+
+.fretboard {
+  display: block;
+  width: min(100%, 7rem);
+  color: var(--text);
+}
+
+.fretboard line,
+.fretboard path,
+.fretboard circle {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.fretboard .fretboard-position {
+  fill: currentColor;
+  font-size: .57rem;
+  text-anchor: middle;
+}
+
+.fretboard .fretboard-barre {
+  stroke: var(--accent);
+  stroke-width: 7;
+}
+
+.fretboard .fretboard-dot {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.fretboard .fretboard-finger {
+  fill: var(--paper, white);
+  font-family: system-ui, sans-serif;
+  font-size: .56rem;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.chord-diagram-controls {
+  display: flex;
+  min-height: 1.75rem;
+  align-items: center;
+  gap: .12rem;
+  color: var(--muted);
+  font-size: .69rem;
+}
+
+.chord-diagram-controls .button-icon {
+  width: 1.45rem;
+  min-width: 1.45rem;
+  height: 1.45rem;
+  min-height: 1.45rem;
+  padding: 0;
+}
+
+.chord-diagram-toggle {
+  padding: .22rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: .68rem;
+  cursor: pointer;
+}
+
+.chord-diagram-toggle:hover {
+  text-decoration: underline;
+}
+
+.chord-diagram-empty {
+  margin: 1.8rem 0;
+  font-size: .78rem;
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Backup SONGBOOK AI STUDIO",
+  "type": "object",
+  "required": ["format", "version", "songs"],
+  "properties": {
+    "format": { "const": "songbook-studio-backup" },
+    "version": { "const": "1.0" },
+    "songs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["song", "updatedAt"],
+        "properties": {
+          "song": { "$ref": "songbook.schema.json" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

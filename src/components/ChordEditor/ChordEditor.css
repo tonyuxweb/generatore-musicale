@@ -1,0 +1,220 @@
+.chord-editor {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: .9rem;
+}
+
+.song-editor-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.song-editor-transpose {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .4rem;
+  font-size: .78rem;
+}
+
+.song-editor-transpose > span {
+  margin-right: .25rem;
+  color: var(--muted);
+}
+
+.song-editor-section {
+  min-width: 0;
+  padding: .78rem;
+  border: 1px solid var(--line);
+  border-radius: .72rem;
+  background: var(--surface);
+}
+
+.song-editor-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  margin-bottom: .55rem;
+}
+
+.song-editor-section-header .song-editor-section-name {
+  min-width: 5.4rem;
+  flex: 1 1 7.25rem;
+  font-weight: 650;
+}
+
+.song-editor-section-header .song-editor-section-type {
+  width: auto;
+  min-width: 5rem;
+  flex: 0 1 auto;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.song-editor-move {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .12rem;
+  margin-left: auto;
+}
+
+.song-editor-move .button-icon,
+.song-editor-chord-input .button-icon {
+  width: 1.75rem;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  min-height: 1.75rem;
+  padding: 0;
+}
+
+.song-editor-delete:hover:not(:disabled) {
+  color: var(--danger, #b82d2d);
+}
+
+.song-editor-lines {
+  display: grid;
+  gap: .45rem;
+}
+
+.song-editor-line {
+  display: grid;
+  min-width: 0;
+  gap: .36rem;
+  padding: .45rem .52rem .32rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+
+.song-editor-line-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+}
+
+.song-editor-line-number,
+.song-editor-bars {
+  color: var(--muted);
+  font-size: .73rem;
+}
+
+.song-editor-line-number {
+  font-weight: 650;
+}
+
+.song-editor-bars {
+  display: flex;
+  align-items: center;
+  gap: .22rem;
+  margin-left: auto;
+}
+
+.song-editor-bars .input {
+  width: 3rem;
+  min-height: 1.65rem;
+  padding: .1rem .25rem;
+}
+
+.song-editor-line-header .song-editor-move {
+  margin-left: .16rem;
+}
+
+.song-editor-lyric {
+  min-height: 2.2rem;
+  resize: vertical;
+}
+
+.song-editor-chords {
+  display: grid;
+  justify-items: start;
+  gap: .35rem;
+}
+
+.song-editor-chord {
+  width: 100%;
+  min-width: 0;
+}
+
+.song-editor-chord-input {
+  display: flex;
+  align-items: center;
+  gap: .28rem;
+}
+
+.song-editor-note {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.song-editor-chord-input .input {
+  width: min(55%, 7.5rem);
+  min-height: 1.9rem;
+  padding: .17rem .42rem;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.song-editor-chord-input [aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.song-editor-placement {
+  margin: .17rem 0 0 1.15rem;
+  color: var(--muted);
+  font-size: .72rem;
+}
+
+.song-editor-placement summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.song-editor-placement > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.4rem, max-content));
+  gap: .4rem;
+  margin-top: .25rem;
+}
+
+.song-editor-placement label {
+  display: grid;
+  gap: .16rem;
+}
+
+.song-editor-placement .input {
+  width: 100%;
+  min-height: 1.75rem;
+  padding: .18rem .24rem;
+}
+
+.song-editor-add-chord.button,
+.song-editor-add-line.button {
+  min-height: 1.7rem;
+  padding: .22rem .4rem;
+  font-size: .75rem;
+}
+
+.song-editor-add-line {
+  margin-top: .22rem;
+}
+
+.song-editor-add-section {
+  justify-self: start;
+}
+
+@media (max-width: 680px) {
+  .song-editor-move .button-icon,
+  .song-editor-chord-input .button-icon {
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    min-height: 2rem;
+  }
+}

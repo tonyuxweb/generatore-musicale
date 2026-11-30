@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "songbook.schema.json",
+  "title": "SONGBOOK AI STUDIO v1.0",
+  "type": "object",
+  "required": ["version", "id", "metadata", "sections", "source"],
+  "properties": {
+    "version": { "const": "1.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "sections": { "type": "array", "items": { "$ref": "#/$defs/section" } },
+    "source": { "$ref": "#/$defs/source" },
+    "generation": {
+      "type": "object",
+      "required": ["distribution", "variation"],
+      "properties": {
+        "distribution": { "enum": ["per-line", "two-per-line", "per-bar", "per-section", "verse-chorus", "manual"] },
+        "variation": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "metadata": {
+      "type": "object",
+      "required": ["title", "author", "language", "key", "tempo", "genre", "mood", "timeSignature", "capo", "collection"],
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "language": { "type": "string" },
+        "key": { "type": "string" },
+        "tempo": { "type": "integer", "minimum": 20, "maximum": 400 },
+        "genre": { "type": "string" },
+        "mood": { "type": "string" },
+        "timeSignature": { "type": "string", "pattern": "^[1-9][0-9]*/(1|2|4|8|16|32)$" },
+        "capo": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "collection": { "type": "string" }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": ["id", "type", "name", "lines"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "enum": ["verse", "chorus", "bridge", "intro", "outro", "custom"] },
+        "name": { "type": "string" },
+        "lines": { "type": "array", "items": { "$ref": "#/$defs/line" } }
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": ["id", "lyric", "bars", "chords"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "lyric": { "type": "string" },
+        "bars": { "type": "integer", "minimum": 1, "maximum": 64 },
+        "barIndex": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "kind": { "const": "comment" },
+        "chords": { "type": "array", "items": { "$ref": "#/$defs/chord" } }
+      }
+    },
+    "chord": {
+      "type": "object",
+      "required": ["id", "symbol", "offset", "locked"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "symbol": { "type": "string" },
+        "offset": { "type": "integer", "minimum": 0 },
+        "beat": { "type": "number", "minimum": 0 },
+        "locked": { "type": "boolean" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["format", "text"],
+      "properties": {
+        "format": { "enum": ["manual", "txt", "sonicaura", "chordpro", "songbook"] },
+        "text": { "type": "string" }
+      }
+    }
+  }
+}
