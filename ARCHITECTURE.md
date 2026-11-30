@@ -16,6 +16,7 @@ L'applicazione React e TypeScript viene compilata da Vite come sito statico. Il 
 | `store` | Zustand conserva il brano attivo, la navigazione e le preferenze dell'interfaccia. IndexedDB conserva i brani. |
 | `ChordEditor` e `SongbookPreview` | Ricevono lo stesso `Song`. L'editor restituisce il modello aggiornato in modo immutabile. |
 | `data/chordFingerings` | Fornisce le diteggiature verificate per i diagrammi a schermo e in PDF. |
+| `data/strummingPatterns` e `StrummingPatterns` | Catalogo locale di ritmi predefiniti e anteprima audio di una battuta in 3/4 o 4/4. |
 
 I parser operano sull'intero file. L'importazione mostra formato, avvisi e anteprima prima di caricare il brano. L'editor aggiorna l'anteprima a ogni modifica. Il comando Salva scrive in IndexedDB, mentre l'esportazione usa lo stato corrente dell'editor. I download sono generati come file dal browser.
 
@@ -27,8 +28,9 @@ I parser operano sull'intero file. L'importazione mostra formato, avvisi e antep
 
 I motori musicali operano senza React o Web Audio. Generatore e importazione aprono lo stesso editor.
 
-## Player previsto
+## Player e anteprima ritmica
 
+- `StrummingPatterns` permette di consultare e ascoltare pattern ritmici isolati con Web Audio locale.
 - `RhythmEngine.schedule(song, pattern)` produce eventi ordinati a partire da metro, battute e pulsazioni esplicite. `audioService` riceve gli eventi e gestisce avvio, pausa, ripresa, stop, loop e metronomo sul contesto audio locale.
 
 ## Decisioni

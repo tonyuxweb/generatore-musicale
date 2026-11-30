@@ -10,6 +10,7 @@ import { JsonImporter } from './components/JsonImporter'
 import { SongbookPreview } from './components/SongbookPreview'
 import { SongDetails } from './components/SongDetails'
 import { SongLibrary } from './components/SongLibrary'
+import { StrummingPatterns } from './components/StrummingPatterns'
 import { TextGenerator } from './components/TextGenerator'
 import { parseChord } from './engine/ChordEngine'
 import { GENRE_PROFILES } from './engine/GenreProfiles'
@@ -32,12 +33,14 @@ const pages = [
   { id: 'dashboard', label: 'Dashboard', icon: House },
   { id: 'workspace', label: 'Area di lavoro', icon: PencilLine },
   { id: 'generator', label: 'Accordi da testo', icon: ListMusic },
+  { id: 'strumming', label: 'Strumming', icon: Music2 },
   { id: 'import', label: 'Importa brano', icon: Upload },
   { id: 'library', label: 'I miei canzonieri', icon: BookOpen },
 ] as const
 
 const pageLabels: Record<StudioPage, string> = {
-  dashboard: 'Dashboard', workspace: 'Area di lavoro', generator: 'Accordi da testo', import: 'Importazione', library: 'Libreria',
+  dashboard: 'Dashboard', workspace: 'Area di lavoro', generator: 'Accordi da testo', strumming: 'Strumming',
+  import: 'Importazione', library: 'Libreria',
   settings: 'Impostazioni',
 }
 
@@ -314,6 +317,7 @@ function App() {
               onImport={() => go('import')} onLibrary={() => go('library')} onOpen={activate} />
           )}
           <div hidden={page !== 'generator'}><TextGenerator onOpenSong={openSongCopy} /></div>
+          {page === 'strumming' && <StrummingPatterns />}
           {page === 'import' && <JsonImporter onConfirm={openSongCopy} />}
           {page === 'library' && (
             <SongLibrary records={records} busy={busy} onNew={newSong} onOpen={activate}

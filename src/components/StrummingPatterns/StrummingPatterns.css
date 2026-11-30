@@ -1,0 +1,131 @@
+.strumming-toolbar {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) auto;
+  align-items: center;
+  gap: .35rem 1rem;
+  padding: .8rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.strumming-toolbar label {
+  display: grid;
+  gap: .4rem;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.strumming-toolbar input[type='range'] {
+  min-height: 1.5rem;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.strumming-toolbar > strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.strumming-toolbar > p {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.strumming-pattern-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: .85rem;
+}
+
+.strumming-pattern {
+  min-width: 0;
+  padding: .85rem;
+}
+
+.strumming-pattern > header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: .65rem;
+}
+
+.strumming-pattern > header > div {
+  display: grid;
+  gap: .18rem;
+}
+
+.strumming-pattern h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.strumming-pattern > header span,
+.strumming-pattern > p {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.strumming-pattern > p {
+  min-height: 2.2em;
+  margin-top: .55rem;
+}
+
+.strumming-steps {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: .22rem;
+  margin-top: .7rem;
+}
+
+.strumming-step {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: .15rem;
+  padding: .4rem .1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--inset);
+  color: var(--text);
+}
+
+.strumming-step > span,
+.strumming-step > small {
+  color: var(--muted);
+  font-size: .65rem;
+}
+
+.strumming-step > strong {
+  font-size: 1.2rem;
+  line-height: 1.1;
+}
+
+.strumming-step-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.strumming-step-active > span,
+.strumming-step-active > small {
+  color: var(--accent);
+}
+
+.strumming-status {
+  min-height: 1.4rem;
+  margin-top: .7rem;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+@media (max-width: 500px) {
+  .strumming-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: .7rem;
+  }
+
+  .strumming-step > small {
+    font-size: .58rem;
+  }
+}

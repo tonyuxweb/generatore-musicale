@@ -27,6 +27,10 @@ npm run preview
 3. Scegli atmosfera e genere. Per impostazione iniziale la tonalità è automatica e l'assegnazione usa un accordo e una battuta per riga. In **Impostazioni avanzate** puoi scegliere tonalità, distribuzione (fino a quattro accordi per riga) e durata iniziale dei versi.
 4. Premi **Genera accordi**, confronta le tre proposte e apri quella che preferisci nell'editor. Da lì puoi trasporre il brano, bloccare singoli accordi e rigenerare tutto il canzoniere o una sezione.
 
+## Pattern di strumming
+
+Apri **Strumming** dal menu per consultare pattern predefiniti in 3/4 e 4/4. Puoi regolare il tempo, vedere le pennate in giù, in su e le pause, e ascoltare il ritmo in anteprima.
+
 ## Importare, modificare e salvare
 
 - Dall'area di lavoro scegli **Nuovo brano** per iniziare da una riga vuota. Modifica titolo, autore, tonalità, BPM, metro e capotasto nei dettagli.
