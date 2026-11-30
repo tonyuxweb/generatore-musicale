@@ -4,6 +4,7 @@ import {
   Music2, PencilLine, Plus, Save, Settings, Sun, Upload, X,
 } from 'lucide-react'
 import { ChordEditor } from './components/ChordEditor'
+import { ChordLibrary } from './components/ChordLibrary'
 import { Dashboard } from './components/Dashboard'
 import { ExportPanel } from './components/ExportPanel'
 import { JsonImporter } from './components/JsonImporter'
@@ -34,12 +35,13 @@ const pages = [
   { id: 'workspace', label: 'Area di lavoro', icon: PencilLine },
   { id: 'generator', label: 'Accordi da testo', icon: ListMusic },
   { id: 'strumming', label: 'Strumming', icon: Music2 },
+  { id: 'chords', label: 'Accordi', icon: Music2 },
   { id: 'import', label: 'Importa brano', icon: Upload },
   { id: 'library', label: 'I miei canzonieri', icon: BookOpen },
 ] as const
 
 const pageLabels: Record<StudioPage, string> = {
-  dashboard: 'Dashboard', workspace: 'Area di lavoro', generator: 'Accordi da testo', strumming: 'Strumming',
+  dashboard: 'Dashboard', workspace: 'Area di lavoro', generator: 'Accordi da testo', strumming: 'Strumming', chords: 'Accordi',
   import: 'Importazione', library: 'Libreria',
   settings: 'Impostazioni',
 }
@@ -318,6 +320,7 @@ function App() {
           )}
           <div hidden={page !== 'generator'}><TextGenerator onOpenSong={openSongCopy} /></div>
           {page === 'strumming' && <StrummingPatterns />}
+          {page === 'chords' && <ChordLibrary />}
           {page === 'import' && <JsonImporter onConfirm={openSongCopy} />}
           {page === 'library' && (
             <SongLibrary records={records} busy={busy} onNew={newSong} onOpen={activate}
