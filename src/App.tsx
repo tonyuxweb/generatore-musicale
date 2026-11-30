@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   BookOpen, BookOpenText, ChevronRight, Check, Download, FileText, House, ListMusic, Menu, Moon,
-  Music2, PencilLine, Plus, Save, Settings, Sun, Upload, X,
+  Music2, PencilLine, Plus, Save, Settings, Sun, Timer, Upload, X,
 } from 'lucide-react'
 import { ChordEditor } from './components/ChordEditor'
 import { ChordLibrary } from './components/ChordLibrary'
@@ -12,6 +12,7 @@ import { SongbookPreview } from './components/SongbookPreview'
 import { SongDetails } from './components/SongDetails'
 import { SongLibrary } from './components/SongLibrary'
 import { StrummingPatterns } from './components/StrummingPatterns'
+import { SpeedTrainer } from './components/SpeedTrainer'
 import { TextGenerator } from './components/TextGenerator'
 import { parseChord } from './engine/ChordEngine'
 import { GENRE_PROFILES } from './engine/GenreProfiles'
@@ -35,13 +36,15 @@ const pages = [
   { id: 'workspace', label: 'Area di lavoro', icon: PencilLine },
   { id: 'generator', label: 'Accordi da testo', icon: ListMusic },
   { id: 'strumming', label: 'Strumming', icon: Music2 },
+  { id: 'speed', label: 'Allenamento velocità', icon: Timer },
   { id: 'chords', label: 'Accordi', icon: Music2 },
   { id: 'import', label: 'Importa brano', icon: Upload },
   { id: 'library', label: 'I miei canzonieri', icon: BookOpen },
 ] as const
 
 const pageLabels: Record<StudioPage, string> = {
-  dashboard: 'Dashboard', workspace: 'Area di lavoro', generator: 'Accordi da testo', strumming: 'Strumming', chords: 'Accordi',
+  dashboard: 'Dashboard', workspace: 'Area di lavoro', generator: 'Accordi da testo', strumming: 'Strumming',
+  speed: 'Allenamento velocità', chords: 'Accordi',
   import: 'Importazione', library: 'Libreria',
   settings: 'Impostazioni',
 }
@@ -320,6 +323,7 @@ function App() {
           )}
           <div hidden={page !== 'generator'}><TextGenerator onOpenSong={openSongCopy} /></div>
           {page === 'strumming' && <StrummingPatterns />}
+          {page === 'speed' && <SpeedTrainer />}
           {page === 'chords' && <ChordLibrary />}
           {page === 'import' && <JsonImporter onConfirm={openSongCopy} />}
           {page === 'library' && (

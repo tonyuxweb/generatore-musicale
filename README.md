@@ -31,6 +31,10 @@ npm run preview
 
 Apri **Strumming** dal menu per consultare pattern predefiniti in 3/4 e 4/4. Puoi regolare il tempo, vedere le pennate in giù, in su e le pause, e ascoltare il ritmo in anteprima.
 
+## Allenamento velocità
+
+Apri **Allenamento velocità** dal menu per esercitarti con un metronomo progressivo. Scegli tempo iniziale e traguardo, incremento, battute per ogni tempo e metro 3/4 o 4/4. Puoi inserire battute senza click, mantenere il tempo, scendere di un passo e consultare il record salvato localmente per esercizio. I tasti **Spazio**, **H** e **B** controllano avvio/arresto, mantenimento e riduzione del tempo.
+
 ## Accordi per chitarra
 
 Apri **Accordi** dal menu per consultare le forme più comuni, organizzate in facili e intermedie. Usa la ricerca per trovare un accordo; quando disponibili, puoi scorrere le diteggiature alternative o visualizzarne una semplificata.
