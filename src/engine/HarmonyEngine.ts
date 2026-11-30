@@ -13,6 +13,8 @@ export type { ChordDistribution } from '../types/song'
 export const CHORD_DISTRIBUTIONS = [
   { id: 'per-line', label: 'Un accordo per riga' },
   { id: 'two-per-line', label: 'Due accordi per riga' },
+  { id: 'three-per-line', label: 'Tre accordi per riga' },
+  { id: 'four-per-line', label: 'Quattro accordi per riga' },
   { id: 'per-bar', label: 'Un accordo per battuta' },
   { id: 'per-section', label: 'Una progressione per sezione' },
   { id: 'verse-chorus', label: 'Giri diversi per strofe e ritornelli' },
@@ -65,8 +67,19 @@ function placeChords(line: SongLine, slots: PlacementSlot[], duration: number): 
   const locked = line.chords.filter((placement) => placement.locked)
   const ids = new Set(locked.map(({ id }) => id))
   const wordStarts = [...line.lyric.matchAll(/\S+/gu)].map((match) => match.index).filter((offset) => offset > 0)
+  const finalWordStart = wordStarts.at(-1) ?? 0
   const generated = slots.flatMap(({ beat, symbol }, index): ChordPlacement[] => {
-    const offset = lyricOffset(line.lyric, wordStarts, beat / duration, slots.length)
+    let offset: number
+    if (slots.length <= 2) {
+      offset = lyricOffset(line.lyric, wordStarts, beat / duration, slots.length)
+    } else if (index === 0) {
+      offset = 0
+    } else if (index === slots.length - 1) {
+      offset = finalWordStart
+    } else {
+      const target = line.lyric.length * index / (slots.length - 1)
+      offset = Math.min(safeChordOffset(line.lyric, Math.floor(target)), finalWordStart)
+    }
     if (locked.some((chord) => chord.beat === undefined ? chord.offset === offset : chord.beat === beat)) return []
     let id = `${line.id}-harmony-${index + 1}`
     while (ids.has(id)) id += '-'
@@ -108,7 +121,10 @@ function rhythmicSections(
           slots.push({ beat: beat - elapsed, symbol })
         }
       } else {
-        const changeCount = distribution === 'per-bar' ? line.bars : distribution === 'two-per-line' ? 2 : 1
+        const changeCount = distribution === 'per-bar' ? line.bars
+          : distribution === 'four-per-line' ? 4
+            : distribution === 'three-per-line' ? 3
+              : distribution === 'two-per-line' ? 2 : 1
         for (let index = 0; index < changeCount; index++) {
           slots.push({ beat: index * lineDuration / changeCount, symbol: progression[chordIndex++ % progression.length] })
         }

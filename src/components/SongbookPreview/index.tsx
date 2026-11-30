@@ -7,6 +7,22 @@ interface SongbookPreviewProps {
   song: Song
   activeLineId?: string
   readingMode?: boolean
+  onChange?: (song: Song) => void
+}
+
+function simplifyChordInSection(song: Song, sectionId: string, symbol: string, simplifiedSymbol: string): Song {
+  return {
+    ...song,
+    sections: song.sections.map((section) => section.id !== sectionId ? section : ({
+      ...section,
+      lines: section.lines.map((line) => ({
+        ...line,
+        chords: line.chords.map((chord) => chord.symbol.trim() === symbol
+          ? { ...chord, symbol: simplifiedSymbol }
+          : chord),
+      })),
+    })),
+  }
 }
 
 function PreviewLine({ line, active }: { line: SongLine; active: boolean }) {
@@ -22,6 +38,8 @@ function PreviewLine({ line, active }: { line: SongLine; active: boolean }) {
   }
   const positions = [...chordsByOffset.keys()].sort((first, second) => first - second)
   const offsets = positions[0] === 0 ? positions : [0, ...positions]
+  const centeredChordOffsets = new Set(positions.filter((_, index) =>
+    index > 0 && (index < positions.length - 1 || positions.length === 2)))
 
   return (
     <div className={`songbook-line ${positions.length ? 'songbook-line-chords' : ''} ${active ? 'songbook-line-active' : ''}`}
@@ -29,7 +47,7 @@ function PreviewLine({ line, active }: { line: SongLine; active: boolean }) {
       {offsets.map((offset, index) => (
         <span className="songbook-fragment" key={offset}>
           {positions.length > 0 && (
-            <span className="songbook-fragment-chord">
+            <span className={`songbook-fragment-chord ${centeredChordOffsets.has(offset) ? 'songbook-fragment-chord-centered' : ''}`}>
               {chordsByOffset.get(offset)?.join('  ')}
             </span>
           )}
@@ -40,12 +58,14 @@ function PreviewLine({ line, active }: { line: SongLine; active: boolean }) {
   )
 }
 
-export function SongbookPreview({ song, activeLineId, readingMode = false }: SongbookPreviewProps) {
+export function SongbookPreview({ song, activeLineId, readingMode = false, onChange }: SongbookPreviewProps) {
   const { metadata, sections } = song
-  const chordNames = [...new Set(sections.flatMap((section) =>
-    section.lines.filter((line) => line.kind !== 'comment')
-      .flatMap((line) => line.chords.map(({ symbol }) => symbol.trim()).filter(Boolean)),
-  ))]
+  const chordSections = sections.map((section, index) => ({
+    section,
+    label: section.name.trim() || `Sezione ${index + 1}`,
+    chordNames: [...new Set(section.lines.filter((line) => line.kind !== 'comment')
+      .flatMap((line) => line.chords.map(({ symbol }) => symbol.trim()).filter(Boolean)))],
+  })).filter(({ chordNames }) => chordNames.length > 0)
 
   return (
     <article className={`songbook-paper ${readingMode ? 'songbook-reading' : ''}`} aria-label="Anteprima del canzoniere">
@@ -72,13 +92,23 @@ export function SongbookPreview({ song, activeLineId, readingMode = false }: Son
         ))}
       </div>
 
-      {chordNames.length > 0 && (
+      {chordSections.length > 0 && (
         <details className="songbook-guitar" open={!readingMode}>
           <summary>Diagrammi degli accordi</summary>
           {metadata.capo > 0 && <p className="songbook-capo-note">Tasti indicati a partire dal capotasto.</p>}
-          <div className="songbook-diagrams">
-            {chordNames.map((symbol) => <ChordDiagram key={symbol} symbol={symbol} />)}
-          </div>
+          {chordSections.map(({ section, label, chordNames }) => (
+            <div className="songbook-diagram-section" role="group" aria-label={`Accordi di ${label}`} key={section.id}>
+              <h3>{label}</h3>
+              <div className="songbook-diagrams">
+                {chordNames.map((symbol) => (
+                  <ChordDiagram key={symbol} symbol={symbol}
+                    onSimplify={onChange
+                      ? (simplifiedSymbol) => onChange(simplifyChordInSection(song, section.id, symbol, simplifiedSymbol))
+                      : undefined} />
+                ))}
+              </div>
+            </div>
+          ))}
         </details>
       )}
     </article>

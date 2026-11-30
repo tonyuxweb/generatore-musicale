@@ -29,6 +29,11 @@ describe('Generatore da testo', () => {
     await user.type(screen.getByLabelText('Titolo'), 'L’Infinito')
     await user.selectOptions(screen.getByLabelText('Atmosfera'), 'malinconico')
     await user.selectOptions(screen.getByLabelText('Genere musicale'), 'valzer')
+    await user.click(screen.getByText('Impostazioni avanzate'))
+    const distribution = screen.getByLabelText('Distribuzione degli accordi')
+    expect(within(distribution).getByRole('option', { name: 'Tre accordi per riga' })).toBeInTheDocument()
+    expect(within(distribution).getByRole('option', { name: 'Quattro accordi per riga' })).toBeInTheDocument()
+    await user.selectOptions(distribution, 'four-per-line')
     await user.click(screen.getByRole('button', { name: 'Genera accordi' }))
 
     const group = within(screen.getByRole('group', { name: 'Proposte armoniche' }))
@@ -39,15 +44,27 @@ describe('Generatore da testo', () => {
     expect(second).toHaveAttribute('aria-pressed', 'true')
     expect(first).toHaveAttribute('aria-pressed', 'false')
 
-    const preview = within(screen.getByRole('article', { name: 'Anteprima del canzoniere' }))
-    expect(preview.getByRole('heading', { name: 'Ritornello' })).toBeVisible()
-    expect(preview.getByText('Sempre caro mi fu quest’ermo colle,')).toBeVisible()
+    const previewElement = screen.getByRole('article', { name: 'Anteprima del canzoniere' })
+    const preview = within(previewElement)
+    expect(preview.getAllByRole('heading', { name: 'Ritornello' })).toHaveLength(2)
+    const firstLineText = Array.from(previewElement.querySelectorAll('.songbook-fragment-text'))
+      .slice(0, 4)
+      .map((fragment) => fragment.textContent)
+      .join('')
+    expect(firstLineText).toBe('Sempre caro mi fu quest’ermo colle,')
+    const simplifyButton = within(screen.getByRole('group', { name: 'Accordi di Strofa 1' }))
+      .getAllByRole('button', { name: /^Semplifica /u })[0]
+    const simplifiedSymbol = simplifyButton.textContent?.replace(/^Semplifica in /u, '')
+    expect(simplifiedSymbol).toBeTruthy()
+    await user.click(simplifyButton)
     await user.click(screen.getByRole('button', { name: 'Apri nell’editor' }))
 
     const song = onOpenSong.mock.calls[0][0]
     expect(song.metadata).toMatchObject({ title: 'L’Infinito', mood: 'malinconico', genre: 'valzer', timeSignature: '3/4' })
     expect(song.source.text).toBe(poem)
-    expect(song.sections[0].lines[0].chords).toHaveLength(1)
+    expect(song.generation?.distribution).toBe('four-per-line')
+    expect(song.sections[0].lines[0].chords).toHaveLength(4)
+    expect(song.sections[0].lines[0].chords.map(({ symbol }) => symbol)).toContain(simplifiedSymbol)
 
     await user.selectOptions(screen.getByLabelText('Atmosfera'), 'gioioso')
     expect(screen.queryByRole('group', { name: 'Proposte armoniche' })).not.toBeInTheDocument()

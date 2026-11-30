@@ -90,6 +90,16 @@ describe('HarmonyEngine', () => {
     expect(pairs.song.sections[0].lines[0].chords.map(({ beat, offset }) => [beat, offset > 0]))
       .toEqual([[0, false], [6, true]])
 
+    const [triples] = HarmonyEngine.generate(song, { ...standard, distribution: 'three-per-line' })
+    const tripleLine = triples.song.sections[0].lines[0]
+    expect(tripleLine.chords.map(({ beat }) => beat)).toEqual([0, 4, 8])
+    expect(tripleLine.chords.map(({ offset }) => offset)).toEqual([0, 17, 29])
+
+    const [quadruples] = HarmonyEngine.generate(song, { ...standard, distribution: 'four-per-line' })
+    const quadrupleLine = quadruples.song.sections[0].lines[0]
+    expect(quadrupleLine.chords.map(({ beat }) => beat)).toEqual([0, 3, 6, 9])
+    expect(quadrupleLine.chords.map(({ offset }) => offset)).toEqual([0, 11, 23, 29])
+
     const [section] = HarmonyEngine.generate(song, { ...standard, distribution: 'per-section' })
     const sectionLines = section.song.sections[0].lines
     expect(chordSymbols(section.song.sections[0])).toEqual(section.progression)

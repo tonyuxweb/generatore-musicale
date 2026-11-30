@@ -45,7 +45,10 @@ function Fretboard({ symbol, shape }: { symbol: string; shape: GuitarFingering }
   )
 }
 
-export function ChordDiagram({ symbol }: { symbol: string }) {
+export function ChordDiagram({ symbol, onSimplify }: {
+  symbol: string
+  onSimplify?: (simplifiedSymbol: string) => void
+}) {
   const [simplified, setSimplified] = useState(false)
   const [position, setPosition] = useState(0)
   const simpleSymbol = getSimplifiedChord(symbol)
@@ -80,7 +83,11 @@ export function ChordDiagram({ symbol }: { symbol: string }) {
       {simpleSymbol && (
         <button type="button" className="chord-diagram-toggle" aria-pressed={simplified}
           aria-label={simplified ? `Ripristina ${symbol}` : `Semplifica ${symbol}`}
-          onClick={() => { setSimplified(!simplified); setPosition(0) }}>
+          onClick={() => {
+            if (onSimplify) onSimplify(simpleSymbol)
+            else setSimplified(!simplified)
+            setPosition(0)
+          }}>
           {simplified ? `Originale ${symbol}` : `Semplifica in ${simpleSymbol}`}
         </button>
       )}

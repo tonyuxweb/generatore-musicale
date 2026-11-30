@@ -8,7 +8,7 @@ import { ChordEditor } from '../src/components/ChordEditor'
 import { SongDetails } from '../src/components/SongDetails'
 import { SongbookPreview } from '../src/components/SongbookPreview'
 import type { Song } from '../src/types/song'
-import { createSong } from '../src/utils/song'
+import { createLine, createSection, createSong } from '../src/utils/song'
 
 afterEach(cleanup)
 
@@ -84,5 +84,43 @@ describe('Editor condiviso del canzoniere', () => {
     expect(edited?.sections).toHaveLength(2)
     expect(edited?.sections.map(({ lines }) => lines[0].chords[0].symbol)).toEqual(['Am', 'Am'])
     expect(edited?.sections[0].lines[0].chords[0].id).not.toBe(edited?.sections[1].lines[0].chords[0].id)
+  })
+
+  it('semplifica tutte le occorrenze dell’accordo anche nell’editor', async () => {
+    const user = userEvent.setup()
+    const original = createSong()
+    const firstLine = createLine('Prima riga')
+    const secondLine = createLine('Seconda riga')
+    firstLine.chords = [{ id: 'first', symbol: 'Am7', offset: 0, locked: true }]
+    secondLine.chords = [{ id: 'second', symbol: 'Am7', offset: 4, locked: false, beat: 1 }]
+    original.sections[0].lines = [firstLine, secondLine]
+    const chorus = createSection('chorus', 'Ritornello')
+    const chorusLine = createLine('Ritornello')
+    chorusLine.chords = [{ id: 'chorus', symbol: 'Am7', offset: 0, locked: false }]
+    chorus.lines = [chorusLine]
+    original.sections.push(chorus)
+
+    function Workspace() {
+      const [song, setSong] = useState(original)
+      return (
+        <>
+          <ChordEditor song={song} onChange={setSong} />
+          <SongbookPreview song={song} onChange={setSong} />
+        </>
+      )
+    }
+
+    render(<Workspace />)
+    const verseDiagrams = within(screen.getByRole('group', { name: 'Accordi di Strofa 1' }))
+    const chorusDiagrams = within(screen.getByRole('group', { name: 'Accordi di Ritornello' }))
+    await user.click(verseDiagrams.getByRole('button', { name: 'Semplifica Am7' }))
+
+    const verseEditor = within(screen.getByRole('region', { name: 'Strofa 1' }))
+    const chorusEditor = within(screen.getByRole('region', { name: 'Ritornello' }))
+    expect(verseEditor.getByRole('textbox', { name: 'Accordo 1 della riga 1' })).toHaveValue('Am')
+    expect(verseEditor.getByRole('textbox', { name: 'Accordo 1 della riga 2' })).toHaveValue('Am')
+    expect(chorusEditor.getByRole('textbox', { name: 'Accordo 1 della riga 1' })).toHaveValue('Am7')
+    expect(verseDiagrams.getByRole('img', { name: 'Diteggiatura di Am' })).toBeVisible()
+    expect(chorusDiagrams.getByRole('img', { name: 'Diteggiatura di Am7' })).toBeVisible()
   })
 })

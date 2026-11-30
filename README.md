@@ -24,7 +24,7 @@ npm run preview
 
 1. Apri **Accordi da testo** nel menu laterale oppure **Genera accordi da testo** dalla Dashboard.
 2. Incolla una poesia o un testo, oppure importa un TXT. Usa righe vuote per separare le strofe. I marcatori `[Strofa]`, `[Ritornello]` e `[Bridge]` indicano il tipo di sezione. Il testo originale è disponibile nell'editor.
-3. Scegli atmosfera e genere. Per impostazione iniziale la tonalità è automatica e l'assegnazione usa un accordo e una battuta per riga. In **Impostazioni avanzate** puoi scegliere tonalità, distribuzione e durata iniziale dei versi.
+3. Scegli atmosfera e genere. Per impostazione iniziale la tonalità è automatica e l'assegnazione usa un accordo e una battuta per riga. In **Impostazioni avanzate** puoi scegliere tonalità, distribuzione (fino a quattro accordi per riga) e durata iniziale dei versi.
 4. Premi **Genera accordi**, confronta le tre proposte e apri quella che preferisci nell'editor. Da lì puoi trasporre il brano, bloccare singoli accordi e rigenerare tutto il canzoniere o una sezione.
 
 ## Importare, modificare e salvare

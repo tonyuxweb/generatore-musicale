@@ -107,6 +107,13 @@
   overflow-wrap: anywhere;
 }
 
+.songbook-fragment-chord-centered {
+  align-self: flex-start;
+  width: max-content;
+  max-width: 100%;
+  transform: translateX(-50%);
+}
+
 .songbook-fragment-text {
   white-space: break-spaces;
   overflow-wrap: anywhere;
@@ -152,6 +159,17 @@
   grid-template-columns: repeat(auto-fill, minmax(5.7rem, 1fr));
   gap: .45rem;
   margin-top: .75rem;
+}
+
+.songbook-diagram-section + .songbook-diagram-section {
+  margin-top: 1rem;
+}
+
+.songbook-diagram-section h3 {
+  margin: .85rem 0 0;
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 700;
 }
 
 .songbook-reading {

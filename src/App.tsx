@@ -304,7 +304,7 @@ function App() {
                   <header className="panel-heading">
                     <div className="panel-label"><BookOpenText size={18} /><h2>{reading ? 'Lettura' : 'Anteprima'}</h2></div>
                   </header>
-                  <div className="panel-body preview-body"><SongbookPreview song={song} readingMode={reading} /></div>
+                  <div className="panel-body preview-body"><SongbookPreview song={song} readingMode={reading} onChange={editSong} /></div>
                 </section>
               </div>
             </>

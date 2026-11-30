@@ -277,7 +277,11 @@ export function TextGenerator({ onOpenSong }: TextGeneratorProps) {
                 <div><dt>Accordi del ritornello</dt><dd>{selected.chorusProgression.join(' – ')}</dd></div>
               )}
             </dl>
-            <SongbookPreview song={selected.song} />
+            <SongbookPreview
+              song={selected.song}
+              onChange={(song) => setProposals((current) => current.map((proposal, index) =>
+                index === proposalIndex ? { ...proposal, song } : proposal))}
+            />
           </div>
         </section>
       )}

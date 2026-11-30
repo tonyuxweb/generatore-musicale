@@ -2,7 +2,7 @@ export type SectionType = 'verse' | 'chorus' | 'bridge' | 'intro' | 'outro' | 'c
 export type SourceFormat = 'manual' | 'txt' | 'sonicaura' | 'chordpro' | 'songbook'
 
 export const chordDistributions = [
-  'per-line', 'two-per-line', 'per-bar', 'per-section', 'verse-chorus', 'manual',
+  'per-line', 'two-per-line', 'three-per-line', 'four-per-line', 'per-bar', 'per-section', 'verse-chorus', 'manual',
 ] as const
 
 export type ChordDistribution = typeof chordDistributions[number]
