@@ -71,7 +71,13 @@ export function StrummingPatterns() {
       return
     }
 
-    const context = new AudioContextConstructor()
+    let context: AudioContext
+    try {
+      context = new AudioContextConstructor()
+    } catch (cause) {
+      setError(audioError(cause))
+      return
+    }
     audio.current = context
     const playRequest = request.current
     try {
