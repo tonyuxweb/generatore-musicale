@@ -20,6 +20,10 @@ npm run preview
 
 `dist/` contiene il sito statico e i suoi asset. Puoi servirlo da un'origine HTTP locale o pubblicarlo su un hosting statico. Il browser gestisce elaborazione, file, anteprima e archivio locale. Font, diagrammi e librerie sono inclusi nella build. Generazione, editor ed esportazione funzionano a rete disconnessa dopo il caricamento delle risorse. La riapertura offline di un'app installata è prevista nella Fase 5.
 
+## Pubblicazione su GitHub Pages
+
+Il workflow in `.github/workflows/pages.yml` compila e pubblica il sito automaticamente a ogni push su `main`. In GitHub, apri **Settings > Pages** e imposta **Build and deployment > Source** su **GitHub Actions**. Dopo il primo deploy, il sito sarà disponibile su `https://tonyuxweb.github.io/generatore-musicale/`.
+
 ## Generare gli accordi da un testo
 
 1. Apri **Accordi da testo** nel menu laterale oppure **Genera accordi da testo** dalla Dashboard.
