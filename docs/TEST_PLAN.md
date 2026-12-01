@@ -2,7 +2,7 @@
 
 ## Fase 1
 
-1. Importare il JSON Sonicaura de L'Infinito con indici non ordinati. Controllare ordine, accordi, punteggiatura, campi mancanti, errori, avvisi e testo originale.
+1. Importare il JSON Sonicaura con testo Lorem Ipsum e indici non ordinati. Controllare ordine, accordi, punteggiatura, campi mancanti, errori, avvisi e testo originale.
 2. Esportare e reimportare il modello Songbook. Verificare i metadati e la sorgente dopo una modifica del testo.
 3. Importare ed esportare ChordPro in italiano. Controllare ancoraggi multipli, posizione dopo il testo, sezioni, commenti, BPM, tonalità e capotasto.
 4. Importare un TXT con due strofe. Verificare il testo e la suddivisione.

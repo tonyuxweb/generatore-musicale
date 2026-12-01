@@ -70,13 +70,13 @@ describe('trasposizione', () => {
 
   it('traspone il canzoniere senza alterare versi, battute, blocchi o sorgente', () => {
     const lyrics = [
-      'Sempre caro mi fu quest’ermo colle,',
-      'e questa siepe, che da tanta parte',
-      'dell’ultimo orizzonte il guardo esclude.',
-      'Ma sedendo e mirando, interminati',
+      'Lorem ipsum dolor sit amet,',
+      'consectetur adipiscing elit.',
+      'sed do eiusmod tempor incididunt.',
+      'ut labore et dolore magna aliqua.',
     ]
     const source = { format: 'manual' as const, text: lyrics.join('\n') }
-    const song = createSong({ title: 'L’Infinito', key: 'Am', tempo: 76 }, source)
+    const song = createSong({ title: 'Lorem Ipsum', key: 'Am', tempo: 76 }, source)
     song.sections[0].lines = lyrics.map((lyric, index) => ({
       ...createLine(lyric),
       bars: 2,

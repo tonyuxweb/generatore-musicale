@@ -3,13 +3,13 @@ import type { Download, Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import type { Song } from '../../src/types/song'
 
-const fixture = 'tests/fixtures/infinito-sonicaura.json'
+const fixture = 'tests/fixtures/lorem-ipsum-sonicaura.json'
 
-async function importInfinito(page: Page) {
+async function importLorem(page: Page) {
   await page.getByRole('button', { name: 'Importa brano', exact: true }).click()
   await page.getByLabel('File del brano').setInputFiles(fixture)
   const preview = page.getByRole('region', { name: 'Anteprima importazione' })
-  await expect(preview.getByText('Sempre caro mi fu quest’ermo colle,')).toBeVisible()
+  await expect(preview.getByText('Lorem ipsum dolor sit amet,')).toBeVisible()
   await expect(preview.getByText('F#m', { exact: true }).first()).toBeVisible()
   await preview.getByRole('button', { name: 'Apri nell’editor' }).click()
 }
@@ -33,23 +33,23 @@ test('importa Sonicaura, modifica e scarica i tre formati dopo il caricamento of
   await expect(page.getByRole('alert')).toContainText('non è un JSON valido')
   await expect(page.getByRole('button', { name: 'Apri nell’editor' })).toHaveCount(0)
 
-  await importInfinito(page)
+  await importLorem(page)
   const editor = page.getByRole('region', { name: 'Editor', exact: true })
   const details = page.getByRole('region', { name: 'Dettagli del brano' })
   const preview = page.getByRole('article', { name: 'Anteprima del canzoniere' })
-  await expect(editor.getByLabel('Testo della riga 1', { exact: true })).toHaveValue('Sempre caro mi fu quest’ermo colle,')
+  await expect(editor.getByLabel('Testo della riga 1', { exact: true })).toHaveValue('Lorem ipsum dolor sit amet,')
   await expect(editor.getByLabel('Accordo 1 della riga 1', { exact: true })).toHaveValue('A')
 
-  await details.getByLabel('Titolo', { exact: true }).fill('L’Infinito')
-  await details.getByLabel('Autore', { exact: true }).fill('Giacomo Leopardi')
+  await details.getByLabel('Titolo', { exact: true }).fill('Lorem Ipsum')
+  await details.getByLabel('Autore', { exact: true }).fill('Dolor Sit Amet')
   await details.getByLabel('Tonalità', { exact: true }).fill('Am')
   await page.getByText('Altri dettagli', { exact: true }).click()
   await page.getByLabel('Capotasto', { exact: true }).fill('2')
   await editor.getByLabel('Accordo 1 della riga 1', { exact: true }).fill('Am')
   await editor.getByLabel('Battute della riga 1', { exact: true }).fill('2')
   await editor.getByRole('button', { name: 'Blocca accordo 1 della riga 1', exact: true }).click()
-  await expect(preview.getByRole('heading', { name: 'L’Infinito', exact: true })).toBeVisible()
-  await expect(preview.getByText('Giacomo Leopardi')).toBeVisible()
+  await expect(preview.getByRole('heading', { name: 'Lorem Ipsum', exact: true })).toBeVisible()
+  await expect(preview.getByText('Dolor Sit Amet')).toBeVisible()
   await expect(preview.getByText('Capotasto', { exact: true })).toBeVisible()
   await editor.getByRole('button', { name: 'Testo originale' }).click()
   await expect(page.locator('.original-source')).toHaveText(await readFile(fixture, 'utf8'))
@@ -67,7 +67,7 @@ test('importa Sonicaura, modifica e scarica i tre formati dopo il caricamento of
   await dialog.getByLabel('Estensione').selectOption('cho')
   const chordPro = await downloadFrom(page, () => dialog.getByRole('button', { name: 'Scarica ChordPro' }).click())
   expect(chordPro.suggestedFilename()).toMatch(/\.cho$/)
-  expect(await readFile(await chordPro.path(), 'utf8')).toContain('[Am]Sempre caro mi fu quest’ermo colle,')
+  expect(await readFile(await chordPro.path(), 'utf8')).toContain('[Am]Lorem ipsum dolor sit amet,')
 
   await page.getByRole('button', { name: 'Esporta', exact: true }).click()
   await dialog.getByText('Impostazioni di stampa avanzate').click()
@@ -80,7 +80,7 @@ test('importa Sonicaura, modifica e scarica i tre formati dopo il caricamento of
 
 test('mantiene i brani dopo il ricaricamento e ripristina un backup reale', async ({ page }) => {
   await page.goto('/')
-  await importInfinito(page)
+  await importLorem(page)
   await page.getByRole('textbox', { name: 'Titolo', exact: true }).fill('Poesia in musica')
   await page.getByText('Altri dettagli', { exact: true }).click()
   await page.getByLabel('Raccolta', { exact: true }).fill('Poesie')
@@ -108,7 +108,7 @@ test('mantiene i brani dopo il ricaricamento e ripristina un backup reale', asyn
   await page.getByLabel('File di backup').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: await readFile(path) })
   await expect(page.getByRole('status')).toContainText('Ripristinati 2 brani')
   await page.getByRole('button', { name: 'Poesia in musica', exact: true }).click()
-  await expect(page.getByRole('article').getByText('Sempre caro mi fu quest’ermo colle,')).toBeVisible()
+  await expect(page.getByRole('article').getByText('Lorem ipsum dolor sit amet,')).toBeVisible()
 })
 
 test('importa ChordPro e offre lettura e tema scuro su tablet', async ({ page }) => {
@@ -118,15 +118,15 @@ test('importa ChordPro e offre lettura e tema scuro su tablet', async ({ page })
   await expect(page.getByRole('heading', { name: 'Il tuo studio musicale' })).toBeVisible()
   await page.getByRole('button', { name: /Importa un brano/ }).click()
   const contents = [
-    '{title: L’Infinito}', '{subtitle: Giacomo Leopardi}', '{key: Am}', '{capo: 1}',
-    '{soc: Ritornello}', '[Am]Sempre caro [F]mi fu quest’ermo colle,', '{eoc}',
+    '{title: Lorem Ipsum}', '{subtitle: Dolor Sit Amet}', '{key: Am}', '{capo: 1}',
+    '{soc: Ritornello}', '[Am]Lorem ipsum [F]dolor sit amet,', '{eoc}',
   ].join('\n')
-  await page.getByLabel('File del brano').setInputFiles({ name: 'infinito.chopro', mimeType: 'text/plain', buffer: Buffer.from(contents) })
+  await page.getByLabel('File del brano').setInputFiles({ name: 'lorem-ipsum.chopro', mimeType: 'text/plain', buffer: Buffer.from(contents) })
   await expect(page.getByRole('region', { name: 'Anteprima importazione' }).getByRole('heading', { name: 'Ritornello' })).toBeVisible()
   await page.getByRole('button', { name: 'Apri nell’editor' }).click()
   await page.getByRole('button', { name: 'Modalità lettura' }).click()
   await expect(page.getByRole('region', { name: 'Editor', exact: true })).toHaveCount(0)
-  await expect(page.getByRole('region', { name: 'Modalità lettura' }).getByText('mi fu quest’ermo colle,')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Modalità lettura' }).getByText('Lorem ipsum dolor sit amet,')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   await page.getByRole('button', { name: 'Torna alla modifica' }).click()
   await expect(page.getByRole('region', { name: 'Editor', exact: true })).toBeVisible()
@@ -161,7 +161,7 @@ test('traspone tonalità e accordi senza alterare la poesia', async ({ page }) =
   for (const [index, chord] of ['Bm', 'G', 'D', 'A'].entries()) {
     await expect(firstVerse.getByLabel(`Accordo 1 della riga ${index + 1}`, { exact: true })).toHaveValue(chord)
   }
-  await expect(firstVerse.getByLabel('Testo della riga 1', { exact: true })).toHaveValue('Sempre caro mi fu quest’ermo colle,')
+  await expect(firstVerse.getByLabel('Testo della riga 1', { exact: true })).toHaveValue('Lorem ipsum dolor sit amet,')
 })
 
 test('da una poesia genera alternative offline, apre il canzoniere e rigenera rispettando i blocchi', async ({ page, context }) => {
@@ -171,12 +171,12 @@ test('da una poesia genera alternative offline, apre il canzoniere e rigenera ri
   await page.getByRole('button', { name: 'Accordi da testo', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Genera accordi da testo' })).toBeVisible()
   const text = [
-    '[Strofa]', 'Sempre caro mi fu quest’ermo colle,', 'e questa siepe, che da tanta parte',
-    'dell’ultimo orizzonte il guardo esclude.', '', '[Ritornello]',
-    'e il naufragar m’è dolce in questo mare.', 'immensità s’annega il pensier mio:',
+    '[Strofa]', 'Lorem ipsum dolor sit amet,', 'consectetur adipiscing elit.',
+    'sed do eiusmod tempor incididunt.', '', '[Ritornello]',
+    'ut labore et dolore magna aliqua.', 'Ut enim ad minim veniam',
   ].join('\n')
   await page.getByRole('textbox', { name: 'Testo', exact: true }).fill(text)
-  await page.getByRole('textbox', { name: 'Titolo', exact: true }).fill('L’Infinito')
+  await page.getByRole('textbox', { name: 'Titolo', exact: true }).fill('Lorem Ipsum')
   await page.getByLabel('Atmosfera', { exact: true }).selectOption('malinconico')
   await page.getByLabel('Genere musicale', { exact: true }).selectOption('valzer')
   await page.getByText('Impostazioni avanzate', { exact: true }).click()

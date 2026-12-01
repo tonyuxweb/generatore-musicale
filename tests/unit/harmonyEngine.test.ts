@@ -9,14 +9,14 @@ import type { Song, SongSection } from '../../src/types/song'
 import { createLine, createSection, createSong } from '../../src/utils/song'
 
 const lyrics = [
-  'Sempre caro mi fu quest’ermo colle,',
-  'e questa siepe, che da tanta parte',
-  'dell’ultimo orizzonte il guardo esclude.',
-  'Ma sedendo e mirando, interminati',
+  'Lorem ipsum dolor sit amet,',
+  'consectetur adipiscing elit.',
+  'sed do eiusmod tempor incididunt.',
+  'ut labore et dolore magna aliqua.',
 ]
 
-function infinito(): Song {
-  const song = createSong({ title: 'L’Infinito', author: 'Giacomo Leopardi' }, {
+function loremIpsum(): Song {
+  const song = createSong({ title: 'Lorem Ipsum', author: 'Dolor Sit Amet' }, {
     format: 'manual', text: lyrics.join('\r\n'),
   })
   song.sections[0].lines = lyrics.map(createLine)
@@ -33,7 +33,7 @@ function chordSymbols(section: SongSection): string[] {
 
 describe('HarmonyEngine', () => {
   it('returns repeatable alternatives with verified chords and the exact original source', () => {
-    const song = infinito()
+    const song = loremIpsum()
     const proposals = HarmonyEngine.generate(song, standard)
     expect(HarmonyEngine.generate(song, standard)).toEqual(proposals)
     expect(proposals).toHaveLength(3)
@@ -49,7 +49,7 @@ describe('HarmonyEngine', () => {
   })
 
   it('combines mood and genre to change the harmony, tempo and meter', () => {
-    const song = infinito()
+    const song = loremIpsum()
     const [minor] = HarmonyEngine.generate(song, standard)
     const [bright] = HarmonyEngine.generate(song, { ...standard, mood: 'gioioso' })
     const [waltz] = HarmonyEngine.generate(song, { ...standard, genre: 'valzer' })
@@ -65,7 +65,7 @@ describe('HarmonyEngine', () => {
   })
 
   it('produces progressions in all supported manual keys and preserves enharmonic spelling', () => {
-    const song = infinito()
+    const song = loremIpsum()
     for (const { symbol } of keyCatalogue) {
       const results = HarmonyEngine.generate(song, { ...standard, key: symbol })
       expect(results).toHaveLength(3)
@@ -77,7 +77,7 @@ describe('HarmonyEngine', () => {
   })
 
   it('uses explicit line durations for chord timing and advances through a section', () => {
-    const song = infinito()
+    const song = loremIpsum()
     song.sections[0].lines[0].bars = 3
     song.sections[0].lines[1].kind = 'comment'
     const [bars] = HarmonyEngine.generate(song, { ...standard, genre: 'valzer', distribution: 'per-bar' })
@@ -93,12 +93,12 @@ describe('HarmonyEngine', () => {
     const [triples] = HarmonyEngine.generate(song, { ...standard, distribution: 'three-per-line' })
     const tripleLine = triples.song.sections[0].lines[0]
     expect(tripleLine.chords.map(({ beat }) => beat)).toEqual([0, 4, 8])
-    expect(tripleLine.chords.map(({ offset }) => offset)).toEqual([0, 17, 29])
+    expect(tripleLine.chords.map(({ offset }) => offset)).toEqual([0, 13, 22])
 
     const [quadruples] = HarmonyEngine.generate(song, { ...standard, distribution: 'four-per-line' })
     const quadrupleLine = quadruples.song.sections[0].lines[0]
     expect(quadrupleLine.chords.map(({ beat }) => beat)).toEqual([0, 3, 6, 9])
-    expect(quadrupleLine.chords.map(({ offset }) => offset)).toEqual([0, 11, 23, 29])
+    expect(quadrupleLine.chords.map(({ offset }) => offset)).toEqual([0, 9, 18, 22])
 
     const [section] = HarmonyEngine.generate(song, { ...standard, distribution: 'per-section' })
     const sectionLines = section.song.sections[0].lines
@@ -110,7 +110,7 @@ describe('HarmonyEngine', () => {
   })
 
   it('provides a contrasting chorus in the same key', () => {
-    const song = infinito()
+    const song = loremIpsum()
     const chorus = createSection('chorus', 'Ritornello')
     chorus.lines = lyrics.map(createLine)
     song.sections.push(chorus)
@@ -121,7 +121,7 @@ describe('HarmonyEngine', () => {
   })
 
   it('preserves locks and editor settings while regenerating a section or the full song', () => {
-    const input = infinito()
+    const input = loremIpsum()
     input.sections.push({ ...createSection('verse', 'Strofa 2'), lines: lyrics.map(createLine) })
     const [{ song }] = HarmonyEngine.generate(input, { ...standard, key: 'Am', distribution: 'per-bar' })
     song.metadata.tempo = 91

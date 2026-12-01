@@ -1,6 +1,6 @@
 # Piano di sviluppo
 
-Ogni fase richiede una build di produzione e i test pertinenti. I test di accettazione usano i versi de L'Infinito come caso di riferimento.
+Ogni fase richiede una build di produzione e i test pertinenti. I test di accettazione usano testo Lorem Ipsum come caso di riferimento.
 
 | Fase | Consegna | Verifica |
 | --- | --- | --- |

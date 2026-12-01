@@ -3,13 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { parseSongJson } from '../../src/services/jsonParser'
 import { createBackup, deleteSong, duplicateSong, listSongs, restoreBackup, saveSong } from '../../src/services/storageService'
 import { duplicateSongContent } from '../../src/utils/song'
-import sonicaura from '../fixtures/infinito-sonicaura.json'
+import sonicaura from '../fixtures/lorem-ipsum-sonicaura.json'
 
-function infinitoSong() {
+function loremIpsumSong() {
   const { song } = parseSongJson(JSON.stringify(sonicaura))
   return {
     ...song,
-    metadata: { ...song.metadata, title: "L'Infinito", author: 'Giacomo Leopardi', collection: 'Poesie' },
+    metadata: { ...song.metadata, title: 'Lorem Ipsum', author: 'Dolor Sit Amet', collection: 'Esempi' },
   }
 }
 
@@ -17,18 +17,18 @@ beforeEach(() => vi.stubGlobal('indexedDB', new IDBFactory()))
 afterEach(() => vi.unstubAllGlobals())
 
 describe('libreria IndexedDB', () => {
-  it('commits save, update, duplication and deletion, preserving the original Infinito input', async () => {
-    const song = infinitoSong()
+  it('commits save, update, duplication and deletion, preserving the original Lorem Ipsum input', async () => {
+    const song = loremIpsumSong()
     const saved = await saveSong(song)
     expect(await listSongs()).toEqual([saved])
 
-    song.metadata.author = 'G. Leopardi'
+    song.metadata.author = 'D. Sit'
     await saveSong(song)
-    expect((await listSongs())[0].song.metadata.author).toBe('G. Leopardi')
-    expect(saved.song.metadata.author).toBe('Giacomo Leopardi')
+    expect((await listSongs())[0].song.metadata.author).toBe('D. Sit')
+    expect(saved.song.metadata.author).toBe('Dolor Sit Amet')
 
     const { song: copy } = await duplicateSong(song.id)
-    expect(copy.metadata).toEqual({ ...song.metadata, title: "L'Infinito (copia)" })
+    expect(copy.metadata).toEqual({ ...song.metadata, title: 'Lorem Ipsum (copia)' })
     expect(copy.id).not.toBe(song.id)
     expect(copy.sections[0].lines[0].id).not.toBe(song.sections[0].lines[0].id)
     expect(copy.sections[0].lines[0].chords[0].symbol).toEqual('A')
@@ -40,7 +40,7 @@ describe('libreria IndexedDB', () => {
   })
 
   it('restores deleted songs and saved versions while retaining unrelated library records', async () => {
-    const song = infinitoSong()
+    const song = loremIpsumSong()
     const second = duplicateSongContent(song)
     const saved = await saveSong(song)
     const secondSaved = await saveSong(second)
@@ -57,7 +57,7 @@ describe('libreria IndexedDB', () => {
   })
 
   it('validates every record before restoring and leaves the library intact on invalid input', async () => {
-    const song = infinitoSong()
+    const song = loremIpsumSong()
     const existing = await saveSong(song)
     const valid = { ...existing, song: duplicateSongContent(song) }
     const invalid = {

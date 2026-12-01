@@ -1,0 +1,5 @@
+[
+  { "barIndex": 2, "chord": "F#m", "lyric": "sed do eiusmod tempor incididunt." },
+  { "barIndex": 0, "chord": "A", "lyric": "Lorem ipsum dolor sit amet," },
+  { "barIndex": 1, "chord": "E", "lyric": "consectetur adipiscing elit." }
+]

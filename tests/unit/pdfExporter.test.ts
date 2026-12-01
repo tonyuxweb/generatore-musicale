@@ -2,16 +2,16 @@ import { describe, expect, it } from 'vitest'
 import { parseSongJson } from '../../src/services/jsonParser'
 import { createSongbookPdf, defaultPdfOptions } from '../../src/services/pdfExporter'
 import { duplicateSection } from '../../src/utils/song'
-import sonicaura from '../fixtures/infinito-sonicaura.json'
+import sonicaura from '../fixtures/lorem-ipsum-sonicaura.json'
 
-function infinitoSong() {
+function loremIpsumSong() {
   const { song } = parseSongJson(JSON.stringify(sonicaura))
-  return { ...song, metadata: { ...song.metadata, title: "L'Infinito", author: 'Giacomo Leopardi', key: 'A' } }
+  return { ...song, metadata: { ...song.metadata, title: 'Lorem Ipsum', author: 'Dolor Sit Amet', key: 'A' } }
 }
 
 describe('createSongbookPdf', () => {
   it('writes a printable A4 songbook with accented lyrics, chords and optional diagrams', () => {
-    const song = infinitoSong()
+    const song = loremIpsumSong()
     const snapshot = structuredClone(song)
     const pdf = createSongbookPdf(song)
     const result = pdf.output()
@@ -20,8 +20,8 @@ describe('createSongbookPdf', () => {
     expect(pdf.internal.pageSize.getWidth()).toBeCloseTo(210, 1)
     expect(pdf.internal.pageSize.getHeight()).toBeCloseTo(297, 1)
     expect(pdf.getNumberOfPages()).toBe(1)
-    expect(result).toContain('Giacomo Leopardi')
-    expect(result).toContain('Sempre caro mi fu quest\x92ermo colle,')
+    expect(result).toContain('Dolor Sit Amet')
+    expect(result).toContain('Lorem ipsum dolor sit amet,')
     expect(result).toContain('(F#m) Tj')
     expect(result).toContain('(Diteggiature) Tj')
     expect(result).toContain('Tonalit\xe0 A')
@@ -33,16 +33,16 @@ describe('createSongbookPdf', () => {
   })
 
   it('can omit chord labels above the lyrics without removing the lyrics', () => {
-    const song = infinitoSong()
+    const song = loremIpsumSong()
     const result = createSongbookPdf(song, { chordsOnLyrics: false, diagrams: false }).output()
 
-    expect(result).toContain('Sempre caro mi fu quest')
+    expect(result).toContain('Lorem ipsum dolor sit')
     expect(result).not.toContain('(F#m) Tj')
   })
 
   it('fills every fretted string marker with the diagram color after drawing white finger numbers', () => {
     const { song } = parseSongJson(JSON.stringify(
-      ['Gsus2', 'Am', 'Em', 'Cadd9'].map((chord, barIndex) => ({ barIndex, chord, lyric: 'Sempre caro mi fu quest’ermo colle,' })),
+      ['Gsus2', 'Am', 'Em', 'Cadd9'].map((chord, barIndex) => ({ barIndex, chord, lyric: 'Lorem ipsum dolor sit amet,' })),
     ))
     const pdf = createSongbookPdf(song, { textColor: '#336699' }).output()
     const filledColors: string[] = []
@@ -57,7 +57,7 @@ describe('createSongbookPdf', () => {
   })
 
   it('sets section page breaks, repeatable page text and configurable typography', () => {
-    const song = infinitoSong()
+    const song = loremIpsumSong()
     const refrain = { ...duplicateSection(song.sections[0]), name: 'Ritornello', type: 'chorus' as const }
     song.sections.push(refrain)
 
@@ -82,8 +82,8 @@ describe('createSongbookPdf', () => {
   })
 
   it('flows long sections over pages and retains an anchored chord at the end of a wrapped line', () => {
-    const song = infinitoSong()
-    const lyric = 'Sempre caro mi fu quest’ermo colle, '.repeat(32) + 'ultimo verso.'
+    const song = loremIpsumSong()
+    const lyric = 'Lorem ipsum dolor sit amet, '.repeat(32) + 'ultimo verso.'
     const line = song.sections[0].lines[0]
     line.lyric = lyric
     line.chords.push({ id: 'last-chord', symbol: 'C♯m7', offset: lyric.length, locked: false })

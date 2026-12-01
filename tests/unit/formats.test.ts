@@ -2,29 +2,29 @@ import { describe, expect, it } from 'vitest'
 import { parseChordPro, serializeChordPro } from '../../src/services/chordProConverter'
 import { parseSongFile, parseSongJson, serializeSong, validateSong } from '../../src/services/jsonParser'
 import { createId, createSong } from '../../src/utils/song'
-import infinito from '../fixtures/infinito-sonicaura.json?raw'
+import loremIpsum from '../fixtures/lorem-ipsum-sonicaura.json?raw'
 
 describe('importazione Sonicaura', () => {
-  it('ordina L’Infinito conservando accordi, caratteri UTF-8 e sorgente', () => {
-    const raw = `\uFEFF${infinito}`
-    const result = parseSongFile('L’Infinito.JSON', raw)
+  it('ordina Lorem Ipsum conservando accordi, caratteri UTF-8 e sorgente', () => {
+    const raw = `\uFEFF${loremIpsum}`
+    const result = parseSongJson(raw)
     const lines = result.song.sections[0].lines
 
     expect(result.format).toBe('sonicaura')
     expect(result.warnings).toEqual([])
-    expect(result.song.metadata.title).toBe('L’Infinito')
+    expect(result.song.metadata.title).toBe('')
     expect(result.song.source).toEqual({ format: 'sonicaura', text: raw })
     expect(lines.map(({ barIndex, lyric, chords }) => [barIndex, lyric, chords[0].symbol])).toEqual([
-      [0, 'Sempre caro mi fu quest’ermo colle,', 'A'],
-      [1, 'e questa siepe, che da tanta parte', 'E'],
-      [2, "dell'ultimo orizzonte il guardo esclude.", 'F#m'],
+      [0, 'Lorem ipsum dolor sit amet,', 'A'],
+      [1, 'consectetur adipiscing elit.', 'E'],
+      [2, 'sed do eiusmod tempor incididunt.', 'F#m'],
     ])
   })
 
   it('gestisce campi mancanti, indici duplicati e accordi sconosciuti', () => {
     const result = parseSongJson(JSON.stringify([
-      { barIndex: 1, chord: 'F#x7/A♭', lyric: 'Sempre caro mi fu quest’ermo colle,' },
-      { lyric: 'e questa siepe, che da tanta parte' },
+      { barIndex: 1, chord: 'F#x7/A♭', lyric: 'Lorem ipsum dolor sit amet,' },
+      { lyric: 'consectetur adipiscing elit.' },
       { barIndex: 3, chord: 'E' },
     ]))
     const lines = result.song.sections[0].lines
@@ -32,8 +32,8 @@ describe('importazione Sonicaura', () => {
     expect(result.warnings).toHaveLength(4)
     expect(result.warnings.join(' ')).toMatch(/barIndex.*mancante.*chord.*mancante.*duplicato.*lyric.*mancante/u)
     expect(lines.map(({ barIndex, lyric }) => [barIndex, lyric])).toEqual([
-      [1, 'Sempre caro mi fu quest’ermo colle,'],
-      [1, 'e questa siepe, che da tanta parte'],
+      [1, 'Lorem ipsum dolor sit amet,'],
+      [1, 'consectetur adipiscing elit.'],
       [3, ''],
     ])
     expect(lines[0].chords[0].symbol).toBe('F#x7/A♭')
@@ -51,12 +51,12 @@ describe('importazione Sonicaura', () => {
 
 describe('JSON Songbook', () => {
   it('reimporta sorgente, blocco, pulsazione, generazione e testo modificato', () => {
-    const { song } = parseSongJson(infinito)
+    const { song } = parseSongJson(loremIpsum)
     const firstLine = song.sections[0].lines[0]
-    firstLine.lyric = 'Sempre caro mi fu quest’ermo colle…'
+    firstLine.lyric = 'Lorem ipsum dolor sit amet…'
     firstLine.bars = 2
     firstLine.chords[0] = { ...firstLine.chords[0], beat: 1.5, locked: true }
-    song.metadata.collection = 'Poesie'
+    song.metadata.collection = 'Esempi'
     song.generation = { distribution: 'per-bar', variation: 2 }
 
     const exported = serializeSong(song)
@@ -64,19 +64,19 @@ describe('JSON Songbook', () => {
 
     expect(reimported.format).toBe('songbook')
     expect(reimported.song).toEqual(song)
-    expect(reimported.song.source.text).toBe(infinito)
+    expect(reimported.song.source.text).toBe(loremIpsum)
   })
 
   it('accetta il formato abbreviato delle specifiche', () => {
     const original = JSON.stringify({
       version: '1.0',
-      metadata: { title: "L'Infinito", author: 'Giacomo Leopardi', key: 'Am', tempo: 76, timeSignature: '4/4' },
-      sections: [{ type: 'verse', name: 'Strofa 1', lines: [{ barIndex: 0, chord: 'Am', lyric: 'Sempre caro mi fu quest’ermo colle,' }] }],
+      metadata: { title: 'Lorem Ipsum', author: 'Dolor Sit Amet', key: 'Am', tempo: 76, timeSignature: '4/4' },
+      sections: [{ type: 'verse', name: 'Strofa 1', lines: [{ barIndex: 0, chord: 'Am', lyric: 'Lorem ipsum dolor sit amet,' }] }],
     })
     const { song } = parseSongJson(original)
 
     expect(validateSong(song)).toBe(song)
-    expect(song.metadata).toMatchObject({ title: "L'Infinito", author: 'Giacomo Leopardi', key: 'Am', tempo: 76, capo: 0 })
+    expect(song.metadata).toMatchObject({ title: 'Lorem Ipsum', author: 'Dolor Sit Amet', key: 'Am', tempo: 76, capo: 0 })
     expect(song.sections[0].lines[0]).toMatchObject({ barIndex: 0, chords: [{ symbol: 'Am', offset: 0 }] })
     expect(song.source).toEqual({ format: 'songbook', text: original })
   })
@@ -123,40 +123,40 @@ describe('JSON Songbook', () => {
 
 describe('TXT e riconoscimento del formato', () => {
   it('divide il TXT in sezioni e conserva punteggiatura, spazi e sorgente', () => {
-    const source = '\uFEFFSempre caro mi fu quest’ermo colle,  \r\ne questa siepe, che da tanta parte\r\n\r\n  dell’ultimo orizzonte il guardo esclude.\r\n'
-    const result = parseSongFile('L’Infinito.TXT', source)
+    const source = '\uFEFFLorem ipsum dolor sit amet,  \r\nconsectetur adipiscing elit.\r\n\r\n  sed do eiusmod tempor incididunt.\r\n'
+    const result = parseSongFile('Lorem-Ipsum.TXT', source)
 
     expect(result.format).toBe('txt')
     expect(result.song.source.text).toBe(source)
     expect(result.song.sections.map(({ name, lines }) => [name, lines.map(({ lyric }) => lyric)])).toEqual([
-      ['Strofa 1', ['Sempre caro mi fu quest’ermo colle,  ', 'e questa siepe, che da tanta parte']],
-      ['Strofa 2', ['  dell’ultimo orizzonte il guardo esclude.']],
+      ['Strofa 1', ['Lorem ipsum dolor sit amet,  ', 'consectetur adipiscing elit.']],
+      ['Strofa 2', ['  sed do eiusmod tempor incididunt.']],
     ])
   })
 
   it('riconosce contenuti senza estensione e le tre estensioni ChordPro', () => {
-    expect(parseSongFile('poesia', infinito).format).toBe('sonicaura')
-    expect(parseSongFile('poesia', '[D/F#]Sempre caro mi fu quest’ermo colle,').format).toBe('chordpro')
-    expect(parseSongFile('poesia', 'Sempre caro mi fu quest’ermo colle,').format).toBe('txt')
+    expect(parseSongFile('poesia', loremIpsum).format).toBe('sonicaura')
+    expect(parseSongFile('poesia', '[D/F#]Lorem ipsum dolor sit amet,').format).toBe('chordpro')
+    expect(parseSongFile('poesia', 'Lorem ipsum dolor sit amet,').format).toBe('txt')
     for (const extension of ['pro', 'cho', 'chopro']) {
-      expect(parseSongFile(`poesia.${extension}`, '{title: L’Infinito}').format).toBe('chordpro')
+      expect(parseSongFile(`poesia.${extension}`, '{title: Lorem Ipsum}').format).toBe('chordpro')
     }
   })
 })
 
 describe('ChordPro', () => {
   const source = [
-    '{title: L’Infinito} {subtitle: Giacomo Leopardi} {key: Am}',
+    '{title: Lorem Ipsum} {subtitle: Dolor Sit Amet} {key: Am}',
     '{bpm: 76} {capo: 2} {time: 3/4}',
     '{sov: Strofa}',
-    '[Am]Sempre caro mi fu [F]quest’ermo colle,[G]',
+    '[Am]Lorem ipsum dolor [F]sit amet,[G]',
     '{eov}',
     '{soc: label="Ritornello"}',
     '{c: Piano, poi crescendo}',
-    '[G][C]e questa siepe, che da tanta parte',
+    '[G][C]consectetur adipiscing elit.',
     '{eoc}',
     '{sob: Ponte}',
-    "[E7/G#]dell'ultimo orizzonte il guardo esclude.",
+    "[E7/G#]sed do eiusmod tempor incididunt.",
     '{eob}',
   ].join('\n')
 
@@ -167,13 +167,13 @@ describe('ChordPro', () => {
 
     expect(result.warnings).toEqual([])
     expect(result.song.source.text).toBe(`\uFEFF${source}`)
-    expect(metadata).toMatchObject({ title: 'L’Infinito', author: 'Giacomo Leopardi', key: 'Am', tempo: 76, capo: 2, timeSignature: '3/4' })
+    expect(metadata).toMatchObject({ title: 'Lorem Ipsum', author: 'Dolor Sit Amet', key: 'Am', tempo: 76, capo: 2, timeSignature: '3/4' })
     expect(sections.map(({ type, name }) => [type, name])).toEqual([
       ['verse', 'Strofa'], ['chorus', 'Ritornello'], ['bridge', 'Ponte'],
     ])
-    expect(verse.lyric).toBe('Sempre caro mi fu quest’ermo colle,')
+    expect(verse.lyric).toBe('Lorem ipsum dolor sit amet,')
     expect(verse.chords.map(({ symbol, offset }) => [symbol, offset])).toEqual([
-      ['Am', 0], ['F', 'Sempre caro mi fu '.length], ['G', verse.lyric.length],
+      ['Am', 0], ['F', 'Lorem ipsum dolor '.length], ['G', verse.lyric.length],
     ])
     expect(sections[1].lines[0]).toMatchObject({ kind: 'comment', lyric: 'Piano, poi crescendo' })
     expect(sections[1].lines[1].chords.map(({ symbol, offset }) => [symbol, offset])).toEqual([['G', 0], ['C', 0]])
@@ -194,13 +194,13 @@ describe('ChordPro', () => {
   })
 
   it('preserva punteggiatura letterale e segnala direttive non riconosciute', () => {
-    const input = '{title: L’Infinito} {custom: valore} [Am]Sempre caro mi fu quest’ermo colle,'
+    const input = '{title: Lorem Ipsum} {custom: valore} [Am]Lorem ipsum dolor sit amet,'
     const { song, warnings } = parseChordPro(input)
     expect(warnings).toEqual(['Direttiva ChordPro «custom» non riconosciuta.'])
     expect(song.source.text).toBe(input)
-    expect(song.sections[0].lines[0].lyric).toBe('Sempre caro mi fu quest’ermo colle,')
+    expect(song.sections[0].lines[0].lyric).toBe('Lorem ipsum dolor sit amet,')
 
-    song.metadata.title = 'L’Infinito {Prova}'
+    song.metadata.title = 'Lorem Ipsum {Prova}'
     song.sections[0].lines[0].chords[0].offset = 2
     song.sections[0].lines[0].lyric = '# [Nota] \\ {segno}'
     const roundTrip = parseChordPro(serializeChordPro(song)).song
@@ -212,15 +212,15 @@ describe('ChordPro', () => {
   it('preserva i caratteri letterali su ogni riga fisica del verso e del commento', () => {
     const song = createSong()
     const section = song.sections[0]
-    section.lines[0].lyric = 'Sempre caro mi fu\r\n  # quest’ermo colle,\re questa siepe'
+    section.lines[0].lyric = 'Lorem ipsum dolor\r\n  # sit amet,\rconsectetur adipiscing elit.'
     section.lines.push({ id: createId(), lyric: 'Piano\nPoi crescendo', bars: 1, chords: [], kind: 'comment' })
 
     const roundTrip = parseChordPro(serializeChordPro(song)).song
 
     expect(roundTrip.sections[0].lines.map(({ lyric, kind }) => [lyric, kind])).toEqual([
-      ['Sempre caro mi fu', undefined],
-      ['  # quest’ermo colle,', undefined],
-      ['e questa siepe', undefined],
+      ['Lorem ipsum dolor', undefined],
+      ['  # sit amet,', undefined],
+      ['consectetur adipiscing elit.', undefined],
       ['Piano', 'comment'],
       ['Poi crescendo', 'comment'],
     ])

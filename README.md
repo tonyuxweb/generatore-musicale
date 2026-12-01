@@ -64,7 +64,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Vitest include test dei formati, IndexedDB, PDF, diteggiature, teoria musicale, motore armonico e interazioni React. Playwright compila il sito, avvia un'anteprima statica locale e verifica anche generazione offline, trasposizione, rigenerazione, salvataggio ed esportazione. Il caso principale usa i versi de *L’Infinito*.
+Vitest include test dei formati, IndexedDB, PDF, diteggiature, teoria musicale, motore armonico e interazioni React. Playwright compila il sito, avvia un'anteprima statica locale e verifica anche generazione offline, trasposizione, rigenerazione, salvataggio ed esportazione. Il caso principale usa testo *Lorem Ipsum*.
 
 ## Progetto e roadmap
 

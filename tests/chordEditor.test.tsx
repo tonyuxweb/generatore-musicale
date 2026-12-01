@@ -45,9 +45,9 @@ describe('Editor condiviso del canzoniere', () => {
   })
 
   it('modifica un verso, imposta battute e blocco, allinea l’accordo e conserva la sorgente', () => {
-    const lyric = 'Sempre caro mi fu quest’ermo colle,'
+    const lyric = 'Lorem ipsum dolor sit amet,'
     const source = { format: 'txt', text: lyric } as const
-    const original = createSong({ title: "L'Infinito", author: 'Giacomo Leopardi', capo: 2 }, source)
+    const original = createSong({ title: 'Lorem Ipsum', author: 'Dolor Sit Amet', capo: 2 }, source)
     original.sections[0].lines[0].lyric = lyric
     let edited: Song | undefined
 
@@ -71,12 +71,12 @@ describe('Editor condiviso del canzoniere', () => {
 
     expect(edited?.sections[0].lines[0]).toMatchObject({ lyric, bars: 2, chords: [{ symbol: 'Am', offset: 12, locked: true }] })
     const section = within(screen.getByRole('article', { name: 'Anteprima del canzoniere' }))
-    expect(section.getByText('mi fu quest’ermo colle,').previousElementSibling).toHaveTextContent('Am')
+    expect(section.getByText('dolor sit amet,').previousElementSibling).toHaveTextContent('Am')
     expect(section.getByRole('img', { name: 'Diteggiatura di Am' })).toBeInTheDocument()
     expect(section.getByText('Capotasto')).toBeInTheDocument()
 
-    fireEvent.change(verse, { target: { value: lyric.replace('Sempre', 'Molto') } })
-    expect(edited?.sections[0].lines[0].chords[0].offset).toBe(11)
+    fireEvent.change(verse, { target: { value: lyric.replace('Lorem', 'Molto') } })
+    expect(edited?.sections[0].lines[0].chords[0].offset).toBe(12)
     expect(edited?.source.text).toBe(lyric)
     expect(original.sections[0].lines[0].chords).toHaveLength(0)
 
