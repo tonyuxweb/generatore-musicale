@@ -201,7 +201,7 @@ export function createSongbookPdf(song: Song, customOptions: Partial<PdfOptions>
   let cursor = margins.top
 
   const title = song.metadata.title.trim() || 'Senza titolo'
-  doc.setProperties({ title, author: song.metadata.author, subject: 'Canzoniere', creator: 'Canzoniere' })
+  doc.setProperties({ title, author: song.metadata.author, subject: 'Canzoniere', creator: 'SONGBOOK' })
 
   function addPage(): void {
     doc.addPage()

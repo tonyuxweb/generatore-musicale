@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Backup SONGBOOK AI STUDIO",
+  "title": "Backup SONGBOOK",
   "type": "object",
   "required": ["format", "version", "songs"],
   "properties": {

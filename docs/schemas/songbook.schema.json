@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "songbook.schema.json",
-  "title": "SONGBOOK AI STUDIO v1.0",
+  "title": "SONGBOOK v1.0",
   "type": "object",
   "required": ["version", "id", "metadata", "sections", "source"],
   "properties": {

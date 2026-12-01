@@ -240,9 +240,9 @@ function App() {
           }
         }}
       >
-        <button type="button" className="studio-brand" aria-label="Canzoniere, Dashboard" onClick={() => go('dashboard')}>
+        <button type="button" className="studio-brand" aria-label="SONGBOOK, Dashboard" onClick={() => go('dashboard')}>
           <span className="brand-mark"><Music2 size={24} strokeWidth={1.9} /></span>
-          <span className="brand-type">SONGBOOK<span>Canzoniere</span></span>
+          <span className="brand-type">SONGBOOK</span>
         </button>
         {mobileNav && <button type="button" className="button button-ghost button-icon sidebar-close" aria-label="Chiudi menu" onClick={closeMenu}><X size={18} /></button>}
         <nav className="sidebar-nav" aria-label="Studio">

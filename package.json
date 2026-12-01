@@ -1,5 +1,5 @@
 {
-  "name": "songbook-ai-studio",
+  "name": "songbook",
   "version": "0.1.0",
   "private": true,
   "description": "Editor frontend per creare, modificare e stampare canzonieri per chitarra.",
