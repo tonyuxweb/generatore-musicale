@@ -1,0 +1,130 @@
+.fingerstyle-toolbar {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) auto;
+  align-items: center;
+  gap: .35rem 1rem;
+  padding: .8rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.fingerstyle-toolbar label {
+  display: grid;
+  gap: .4rem;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.fingerstyle-toolbar input[type='range'] {
+  min-height: 1.5rem;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.fingerstyle-toolbar > strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.fingerstyle-toolbar > p {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.fingerstyle-pattern-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: .85rem;
+}
+
+.fingerstyle-pattern {
+  min-width: 0;
+  padding: .85rem;
+}
+
+.fingerstyle-pattern > header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: .65rem;
+}
+
+.fingerstyle-pattern > header > div {
+  display: grid;
+  gap: .18rem;
+}
+
+.fingerstyle-pattern h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.fingerstyle-pattern > header span,
+.fingerstyle-pattern > p {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.fingerstyle-pattern > p {
+  min-height: 2.2em;
+  margin-top: .55rem;
+}
+
+.fingerstyle-steps {
+  display: grid;
+  gap: .22rem;
+  margin-top: .7rem;
+}
+
+.fingerstyle-step {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: .15rem;
+  padding: .4rem .1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--inset);
+  color: var(--text);
+}
+
+.fingerstyle-step > span,
+.fingerstyle-step > small {
+  color: var(--muted);
+  font-size: .65rem;
+}
+
+.fingerstyle-step > strong {
+  font-size: 1.2rem;
+  line-height: 1.1;
+}
+
+.fingerstyle-step-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.fingerstyle-step-active > span,
+.fingerstyle-step-active > small {
+  color: var(--accent);
+}
+
+.fingerstyle-status {
+  min-height: 1.4rem;
+  margin-top: .7rem;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+@media (max-width: 500px) {
+  .fingerstyle-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: .7rem;
+  }
+
+  .fingerstyle-step > small {
+    font-size: .58rem;
+  }
+}

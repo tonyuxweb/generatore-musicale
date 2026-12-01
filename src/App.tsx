@@ -7,6 +7,7 @@ import { ChordEditor } from './components/ChordEditor'
 import { ChordLibrary } from './components/ChordLibrary'
 import { Dashboard } from './components/Dashboard'
 import { ExportPanel } from './components/ExportPanel'
+import { FingerstylePatterns } from './components/FingerstylePatterns'
 import { JsonImporter } from './components/JsonImporter'
 import { SongbookPreview } from './components/SongbookPreview'
 import { SongDetails } from './components/SongDetails'
@@ -36,6 +37,7 @@ const pages = [
   { id: 'workspace', label: 'Area di lavoro', icon: PencilLine },
   { id: 'generator', label: 'Accordi da testo', icon: ListMusic },
   { id: 'strumming', label: 'Strumming', icon: Music2 },
+  { id: 'fingerstyle', label: 'Fingerstyle', icon: Music2 },
   { id: 'speed', label: 'Allenamento velocità', icon: Timer },
   { id: 'chords', label: 'Accordi', icon: Music2 },
   { id: 'import', label: 'Importa brano', icon: Upload },
@@ -44,6 +46,7 @@ const pages = [
 
 const pageLabels: Record<StudioPage, string> = {
   dashboard: 'Dashboard', workspace: 'Area di lavoro', generator: 'Accordi da testo', strumming: 'Strumming',
+  fingerstyle: 'Fingerstyle',
   speed: 'Allenamento velocità', chords: 'Accordi',
   import: 'Importazione', library: 'Libreria',
   settings: 'Impostazioni',
@@ -323,6 +326,7 @@ function App() {
           )}
           <div hidden={page !== 'generator'}><TextGenerator onOpenSong={openSongCopy} /></div>
           {page === 'strumming' && <StrummingPatterns />}
+          {page === 'fingerstyle' && <FingerstylePatterns />}
           {page === 'speed' && <SpeedTrainer />}
           {page === 'chords' && <ChordLibrary />}
           {page === 'import' && <JsonImporter onConfirm={openSongCopy} />}

@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { createDemoSong } from '../data/demo'
 import type { Song } from '../types/song'
 
-export type StudioPage = 'dashboard' | 'workspace' | 'generator' | 'strumming' | 'speed' | 'chords' | 'import' | 'library' | 'settings'
+export type StudioPage = 'dashboard' | 'workspace' | 'generator' | 'strumming' | 'fingerstyle' | 'speed' | 'chords' | 'import' | 'library' | 'settings'
 export type Theme = 'light' | 'dark'
 
 const themeKey = 'songbook-studio-theme'
