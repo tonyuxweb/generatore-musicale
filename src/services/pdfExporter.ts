@@ -7,6 +7,7 @@ import { sectionLabels } from '../utils/song'
 export interface PdfOptions {
   template: 'classico' | 'compatto'
   diagrams: boolean
+  chordsOnLyrics: boolean
   margins: { top: number; right: number; bottom: number; left: number }
   font: 'times' | 'helvetica' | 'courier'
   fontSize: number
@@ -21,6 +22,7 @@ export interface PdfOptions {
 export const defaultPdfOptions: PdfOptions = {
   template: 'classico',
   diagrams: true,
+  chordsOnLyrics: true,
   margins: { top: 18, right: 17, bottom: 18, left: 17 },
   font: 'times',
   fontSize: 12,
@@ -230,7 +232,7 @@ export function createSongbookPdf(song: Song, customOptions: Partial<PdfOptions>
     const style = line.kind === 'comment' ? 'italic' : 'normal'
     selectFont(style, lyricSize, options.textColor)
     const fragments = wrapText(line.lyric, width, (text) => doc.getTextWidth(text))
-    const chords = line.chords
+    const chords = (options.chordsOnLyrics ? line.chords : [])
       .map((chord) => ({ ...chord, offset: Math.min(chord.offset, line.lyric.length) }))
       .sort((first, second) => first.offset - second.offset)
     let chordIndex = 0

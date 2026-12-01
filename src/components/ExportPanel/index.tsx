@@ -27,6 +27,7 @@ function pdfOptions(data: FormData): PdfOptions {
     font: data.get('font') as PdfOptions['font'],
     fontSize: Number(data.get('fontSize')),
     diagrams: data.has('diagrams'),
+    chordsOnLyrics: data.has('chordsOnLyrics'),
     margins: {
       top: Number(data.get('top')), right: Number(data.get('right')),
       bottom: Number(data.get('bottom')), left: Number(data.get('left')),
@@ -81,6 +82,7 @@ export function ExportPanel({ song, onClose }: Props) {
               <label><span>Testo (pt)</span><input className="input" name="fontSize" type="number" min={8} max={26} required defaultValue={defaultPdfOptions.fontSize} /></label>
             </div>
             <div className="export-checks">
+              <label><input type="checkbox" name="chordsOnLyrics" defaultChecked={defaultPdfOptions.chordsOnLyrics} /> Mostra accordi sul testo</label>
               <label><input type="checkbox" name="diagrams" defaultChecked={defaultPdfOptions.diagrams} /> Diagrammi degli accordi</label>
               <label><input type="checkbox" name="pageNumbers" defaultChecked={defaultPdfOptions.pageNumbers} /> Numeri di pagina</label>
             </div>

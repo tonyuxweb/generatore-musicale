@@ -32,6 +32,14 @@ describe('createSongbookPdf', () => {
     expect(withoutDiagrams).not.toContain('Diteggiature')
   })
 
+  it('can omit chord labels above the lyrics without removing the lyrics', () => {
+    const song = infinitoSong()
+    const result = createSongbookPdf(song, { chordsOnLyrics: false, diagrams: false }).output()
+
+    expect(result).toContain('Sempre caro mi fu quest')
+    expect(result).not.toContain('(F#m) Tj')
+  })
+
   it('fills every fretted string marker with the diagram color after drawing white finger numbers', () => {
     const { song } = parseSongJson(JSON.stringify(
       ['Gsus2', 'Am', 'Em', 'Cadd9'].map((chord, barIndex) => ({ barIndex, chord, lyric: 'Sempre caro mi fu quest’ermo colle,' })),
