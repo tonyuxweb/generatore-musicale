@@ -22,7 +22,7 @@ npm run preview
 
 ## Pubblicazione su GitHub Pages
 
-Il workflow in `.github/workflows/pages.yml` compila e pubblica il sito automaticamente a ogni push su `main`. In GitHub, apri **Settings > Pages** e imposta **Build and deployment > Source** su **GitHub Actions**. Dopo il primo deploy, il sito sarà disponibile su `https://tonyuxweb.github.io/generatore-musicale/`.
+Il workflow in `.github/workflows/pages.yml` compila e pubblica il sito automaticamente a ogni push su `main`. In GitHub, apri **Settings > Pages** e imposta **Build and deployment > Source** su **GitHub Actions**. Dopo il primo deploy, il sito sarà disponibile su [https://tonyuxweb.github.io/generatore-musicale/](https://tonyuxweb.github.io/generatore-musicale/).
 
 ## Generare gli accordi da un testo
 
